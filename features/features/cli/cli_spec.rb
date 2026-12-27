@@ -40,13 +40,29 @@ describe 'License Finder command line executable' do
     expect(developer).to be_seeing 'No dependencies recognized!'
   end
 
+  specify 'distinguishes an unknown command from license action items' do
+    developer.create_empty_project
+
+    developer.execute_command('license_finder unknown_command')
+    expect(developer).to be_seeing('unknown_command')
+    expect(developer).to be_receiving_exit_code(2)
+  end
+
+  specify 'returns an error for an invalid report format' do
+    developer.create_empty_project
+
+    developer.execute_command('license_finder --format=invalid')
+    expect(developer).to be_seeing('invalid')
+    expect(developer).to be_receiving_exit_code(2)
+  end
+
   specify 'displays an error if project_path does not exist' do
     developer.create_empty_project
 
     path = '/path/that/does/not/exist'
     developer.execute_command("license_finder report --project-path=#{path}")
     expect(developer).to be_seeing("Project path '#{File.absolute_path(path)}' does not exist!")
-    expect(developer).to be_receiving_exit_code(1)
+    expect(developer).to be_receiving_exit_code(2)
   end
 
   # Dep has been deprecated since 2020

@@ -202,9 +202,13 @@ languages, as long as that language has a package definition in the project dire
 
 ### Continuous Integration
 
-`license_finder` will return a non-zero exit status if there are unapproved
-dependencies. This can be useful for inclusion in a CI environment to alert you
-if someone adds an unapproved dependency to the project.
+Use the exit status of `license_finder` to distinguish license action items
+from errors running the check.
+
+* `0` means all dependencies are approved or no dependencies were recognized.
+* `1` means there are dependencies that need attention.
+* `2` means the command failed, for example because of an invalid argument
+  or a missing project path.
 
 
 ## Approving Dependencies

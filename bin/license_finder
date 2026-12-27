@@ -3,4 +3,13 @@
 
 require 'license_finder'
 
-LicenseFinder::CLI::Main.start
+begin
+  # Let Thor propagate usage errors instead of printing them and returning success.
+  LicenseFinder::CLI::Main.start(ARGV, debug: true)
+rescue Thor::Error => e
+  warn ENV['THOR_DEBUG'] == '1' ? e.full_message : e.message
+  exit 2
+rescue StandardError => e
+  warn e.full_message
+  exit 2
+end
